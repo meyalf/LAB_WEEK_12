@@ -56,10 +56,15 @@ class MainActivity : AppCompatActivity() {
                 }
 
                 launch {
-                    movieViewModel.error.collect { error ->
-                        if (error.isNotEmpty()) {
-                            Snackbar.make(recyclerView, error, Snackbar.LENGTH_LONG).show()
-                        }
+                    movieViewModel.popularMovies.collect { movies ->
+                        val currentYear = java.util.Calendar.getInstance()
+                            .get(java.util.Calendar.YEAR).toString()
+                        val filteredMovies = movies
+                            .filter { movie ->
+                                movie.release_date?.startsWith(currentYear) == true
+                            }
+                            .sortedByDescending { it.popularity }
+                        movieAdapter.addMovies(filteredMovies)
                     }
                 }
             }
