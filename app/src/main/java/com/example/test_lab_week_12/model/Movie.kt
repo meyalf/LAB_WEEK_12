@@ -1,8 +1,11 @@
 package com.example.test_lab_week_12.model
 
+import android.os.Parcelable
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
+import kotlinx.parcelize.Parcelize
 
+@Parcelize
 @JsonClass(generateAdapter = true)
 data class Movie(
     val adult: Boolean = false,
@@ -15,14 +18,13 @@ data class Movie(
     val overview: String? = null,
     val popularity: Float = 0f,
     @field:Json(name = "poster_path")
-    val posterPath: String? = null,
+    val poster_path: String? = null,
     @field:Json(name = "release_date")
-    val releaseDate: String? = null,
+    val release_date: String? = null,
     val title: String? = null,
     val video: Boolean = false,
     @field:Json(name = "vote_average")
     val voteAverage: Float = 0f,
     @field:Json(name = "vote_count")
     val voteCount: Int = 0
-)
-
+) : Parcelable

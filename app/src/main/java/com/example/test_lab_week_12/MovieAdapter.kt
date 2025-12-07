@@ -29,8 +29,9 @@ class MovieAdapter(private val clickListener: MovieClickListener) :
     }
 
     fun addMovies(movieList: List<Movie>) {
+        movies.clear()
         movies.addAll(movieList)
-        notifyItemRangeInserted(0, movieList.size)
+        notifyDataSetChanged()
     }
 
     class MovieViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -46,7 +47,7 @@ class MovieAdapter(private val clickListener: MovieClickListener) :
             titleText.text = movie.title
 
             Glide.with(itemView.context)
-                .load("$imageUrl${movie.posterPath}")
+                .load("$imageUrl${movie.poster_path}")
                 .placeholder(R.mipmap.ic_launcher)
                 .fitCenter()
                 .into(poster)

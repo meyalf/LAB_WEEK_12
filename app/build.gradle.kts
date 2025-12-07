@@ -1,14 +1,15 @@
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
+    id("kotlin-parcelize")
 }
 
 android {
-    namespace = "com.example.movieapp" // Sesuaikan dengan package name kamu
+    namespace = "com.example.test_lab_week_12"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.example.movieapp" // Sesuaikan dengan package name kamu
+        applicationId = "com.example.test_lab_week_12"
         minSdk = 24
         targetSdk = 34
         versionCode = 1
@@ -63,6 +64,9 @@ dependencies {
     // Moshi (JSON Parsing)
     implementation("com.squareup.moshi:moshi:1.15.0")
     implementation("com.squareup.moshi:moshi-kotlin:1.15.0")
+
+    // Glide (Image Loading)
+    implementation("com.github.bumptech.glide:glide:4.16.0")
 
     // Testing
     testImplementation("junit:junit:4.13.2")

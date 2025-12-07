@@ -1,44 +1,60 @@
 package com.example.test_lab_week_12
 
-import androidx.appcompat.app.AppCompatActivity
+import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
 import com.bumptech.glide.Glide
+import com.example.test_lab_week_12.model.Movie
 
 class DetailsActivity : AppCompatActivity() {
-
-    companion object {
-        const val EXTRA_TITLE = "title"
-        const val EXTRA_RELEASE = "release"
-        const val EXTRA_OVERVIEW = "overview"
-        const val EXTRA_POSTER = "poster"
-        const val IMAGE_URL = "https://image.tmdb.org/t/p/w185/"
-    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_details)
 
-        val titleText: TextView = findViewById(R.id.title_text)
-        val releaseText: TextView = findViewById(R.id.release_text)
-        val overviewText: TextView = findViewById(R.id.overview_text)
-        val poster: ImageView = findViewById(R.id.movie_poster)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        supportActionBar?.title = "Movie Details"
 
-        val extras = intent.extras
+        val movie = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            intent.getParcelableExtra("movie", Movie::class.java)
+        } else {
+            @Suppress("DEPRECATION")
+            intent.getParcelableExtra<Movie>("movie")
+        }
 
-        titleText.text = extras?.getString(EXTRA_TITLE).orEmpty()
-        releaseText.text = extras?.getString(EXTRA_RELEASE).orEmpty().take(4)
+        Log.d("DetailsActivity", "Movie received: ${movie?.title}")
 
-        overviewText.text =
-            getString(R.string.movie_overview, extras?.getString(EXTRA_OVERVIEW).orEmpty())
+        if (movie != null) {
+            val titleTextView = findViewById<TextView>(R.id.detail_title)
+            val yearTextView = findViewById<TextView>(R.id.detail_year)
+            val overviewTextView = findViewById<TextView>(R.id.detail_overview)
+            val posterImageView = findViewById<ImageView>(R.id.detail_poster)
 
-        val posterPath = extras?.getString(EXTRA_POSTER).orEmpty()
-        Glide.with(this@DetailsActivity)
-            .load("$IMAGE_URL$posterPath")
-            .placeholder(R.mipmap.ic_launcher)
-            .fitCenter()
-            .into(poster)
+            titleTextView.text = movie.title ?: "No Title"
+            yearTextView.text = movie.release_date?.take(4) ?: "N/A"
+            overviewTextView.text = movie.overview ?: "No overview available"
 
+            val imageUrl = "https://image.tmdb.org/t/p/w342/"
+            val posterUrl = "$imageUrl${movie.poster_path}"
+
+            Log.d("DetailsActivity", "Poster URL: $posterUrl")
+
+            Glide.with(this)
+                .load(posterUrl)
+                .placeholder(R.mipmap.ic_launcher)
+                .error(R.mipmap.ic_launcher)
+                .into(posterImageView)
+        } else {
+            Log.e("DetailsActivity", "Movie is NULL!")
+            findViewById<TextView>(R.id.detail_title).text = "Error: No movie data"
+        }
+    }
+
+    override fun onSupportNavigateUp(): Boolean {
+        finish()
+        return true
     }
 }

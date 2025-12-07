@@ -1,35 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    tools:context=".MainActivity">
+    android:orientation="vertical"
+    android:padding="8dp">
 
     <ImageView
         android:id="@+id/movie_poster"
         android:layout_width="match_parent"
-        android:layout_height="240dp"
-        android:contentDescription="@string/movie_poster"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:src="@tools:sample/backgrounds/scenic" />
+        android:layout_height="200dp"
+        android:scaleType="centerCrop"
+        android:contentDescription="Movie Poster" />
 
     <TextView
         android:id="@+id/movie_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/layout_margin"
-        android:layout_marginEnd="@dimen/layout_margin"
-        android:ellipsize="end"
+        android:text="Movie Title"
+        android:textSize="14sp"
+        android:textStyle="bold"
         android:gravity="center"
-        android:lines="1"
-        android:textSize="20sp"
-        app:layout_constraintEnd_toEndOf="@id/movie_poster"
-        app:layout_constraintStart_toStartOf="@id/movie_poster"
-        app:layout_constraintTop_toBottomOf="@id/movie_poster"
-        tools:text="Movie" />
+        android:maxLines="2"
+        android:ellipsize="end"
+        android:padding="4dp" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>
